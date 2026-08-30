@@ -1,214 +1,419 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ตัวแปลภาษาลู</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HaiNLP Project</title>
+  <style>
+    :root {
+      --bg1: #fff4fa;
+      --bg2: #f4ecff;
+      --card: rgba(255,255,255,0.8);
+      --pink: #ec5b9b;
+      --pink-dark: #c83c7d;
+      --purple: #7a4eea;
+      --text: #2b1a2d;
+      --muted: #6f5f76;
+      --line: #f2dfe9;
+      --success: #25a55b;
+    }
 
-<style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
+    * { box-sizing: border-box; }
 
-body{
-    font-family: Arial, sans-serif;
-    background: linear-gradient(135deg,#ffd6ec,#e6f0ff);
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    height:100vh;
-}
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      background: linear-gradient(135deg, var(--bg1) 0%, #ffeaf3 30%, var(--bg2) 100%);
+      color: var(--text);
+    }
 
-.container{
-    background:white;
-    padding:25px;
-    border-radius:15px;
-    box-shadow:0 6px 15px rgba(0,0,0,0.2);
-    width:360px;
-    text-align:center;
-}
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 20px 60px;
+    }
 
-h2{
-    margin-bottom:10px;
-}
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 42px;
+    }
 
-input{
-    width:100%;
-    padding:12px;
-    margin-top:10px;
-    border-radius:10px;
-    border:1px solid #ccc;
-    font-size:16px;
-}
+    .brand {
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--pink-dark);
+    }
 
-button{
-    margin-top:10px;
-    width:100%;
-    padding:12px;
-    border:none;
-    border-radius:10px;
-    background:#ff4fa3;
-    color:white;
-    font-size:16px;
-    cursor:pointer;
-    transition:0.2s;
-}
+    .nav {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
 
-button:hover{
-    background:#ff2f8a;
-    transform:scale(1.03);
-}
+    .nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 999px;
+    }
 
-.output{
-    margin-top:15px;
-    padding:12px;
-    background:#f9f9f9;
-    border-radius:10px;
-    font-weight:bold;
-    min-height:40px;
-}
-</style>
+    .nav a.primary {
+      background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(200,60,125,0.2);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 32px;
+      align-items: center;
+      padding: 18px 0 30px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: rgba(236,91,155,0.08);
+      color: var(--pink-dark);
+      border: 1px solid rgba(236,91,155,0.12);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.7rem, 5vw, 5rem);
+      line-height: 1.02;
+      letter-spacing: -0.06em;
+    }
+
+    .subtitle {
+      margin-top: 18px;
+      font-size: 1.04rem;
+      line-height: 1.8;
+      color: var(--muted);
+      max-width: 620px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .btn {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 22px;
+      border-radius: 14px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      transition: 0.2s ease;
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+      color: white;
+      box-shadow: 0 12px 24px rgba(200,60,125,0.24);
+    }
+
+    .btn.secondary {
+      background: rgba(255,255,255,0.75);
+      color: var(--text);
+      border-color: var(--line);
+    }
+
+    .stats {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    .stat {
+      min-width: 120px;
+      background: rgba(255,255,255,0.7);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 14px 16px;
+    }
+
+    .stat-label {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .stat-value {
+      font-size: 1.7rem;
+      font-weight: 800;
+    }
+
+    .demo-card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.8);
+      border-radius: 28px;
+      padding: 22px;
+      box-shadow: 0 24px 70px rgba(123, 78, 234, 0.12);
+      backdrop-filter: blur(8px);
+    }
+
+    .demo-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 0 5px rgba(37, 165, 91, 0.14);
+    }
+
+    .demo-box {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .demo-box textarea {
+      width: 100%;
+      min-height: 110px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 15px;
+      font-size: 1rem;
+      resize: vertical;
+      outline: none;
+      color: var(--text);
+      background: #fff;
+    }
+
+    .demo-box textarea:focus {
+      border-color: var(--pink);
+      box-shadow: 0 0 0 4px rgba(236,91,155,0.10);
+    }
+
+    .demo-action {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .demo-action button {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 18px;
+      background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mini-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.75);
+      color: var(--text);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .result {
+      margin-top: 16px;
+      padding: 16px;
+      border-left: 4px solid var(--purple);
+      background: #f9f3ff;
+      border-radius: 12px;
+      min-height: 70px;
+      font-weight: 700;
+      color: #2d1c39;
+    }
+
+    .features {
+      margin-top: 52px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .feature {
+      background: rgba(255,255,255,0.7);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 20px 18px;
+    }
+
+    .feature h3 {
+      margin: 0 0 10px;
+      font-size: 1.1rem;
+    }
+
+    .feature p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    footer {
+      margin-top: 42px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 820px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+    }
+  </style>
 </head>
-
 <body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">HaiNLP Project</div>
+      <nav class="nav">
+        <a href="#about">About</a>
+        <a href="#features">Features</a>
+        <a class="primary" href="ln.html">Open Translator</a>
+      </nav>
+    </header>
 
-<div class="container">
-    <h2>🔤 แปลความภาษาลูสำหรับกลุ่มLGBTQ+</h2>
+    <main class="hero" id="about">
+      <section>
+        <div class="eyebrow">AI / NLP / LGBTQ+</div>
+        <h1>Translate Luu slang with a smarter NLP-style experience.</h1>
+        <p class="subtitle">
+          HaiNLP Project is a language-processing concept project focused on understanding Thai slang,
+          informal phrases, and inclusive communication patterns. It explores how AI and NLP can help
+          interpret everyday language in a respectful and useful way for modern digital experiences.
+        </p>
 
-    <!-- รับข้อความ -->
-    <input type="text" id="inputText" placeholder="พิมพ์ภาษาลูหรือภาษาไทย">
+        <div class="cta-row">
+          <a class="btn primary" href="ln.html">Try the translator</a>
+          <a class="btn secondary" href="https://github.com/suwannaphat4155-svg/LGBTQ" target="_blank" rel="noreferrer">View GitHub</a>
+        </div>
 
-    <button onclick="translateLuu()">แปลภาษา</button>
+        <div class="stats">
+          <div class="stat">
+            <span class="stat-label">Project</span>
+            <span class="stat-value">HaiNLP</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Focus</span>
+            <span class="stat-value">NLP</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Role</span>
+            <span class="stat-value">AI</span>
+          </div>
+        </div>
+      </section>
 
-    <!-- แสดงผล -->
-    <div class="output" id="outputText">ผลลัพธ์จะแสดงตรงนี้</div>
-</div>
+      <aside class="demo-card">
+        <div class="demo-head">
+          <strong>Demo Translator</strong>
+          <span class="status"><span class="dot"></span>Online</span>
+        </div>
 
-<script>
+        <div class="demo-box">
+          <textarea id="inputText" placeholder="พิมพ์ภาษาลูหรือภาษาไทยที่นี่...">ซ่อลู่ลากมูก</textarea>
+          <div class="demo-action">
+            <button type="button" onclick="translateDemo()">Translate</button>
+            <a class="mini-link" href="ln.html">Open full page</a>
+          </div>
+          <div class="result" id="outputText">หล่อมาก</div>
+        </div>
+      </aside>
+    </main>
 
-// ====== พจนานุกรม ======
-const dictionary = {
-"ซ่อลู่ลากมูก":"หล่อมาก",
-"ลากยูกไล่ดู่":"อยากได้",
-"ซู๊รูหลักจุกเหล้าคูไล่มุย":"รู้จักเค้ามั้ย",
-"ลูดู ลีดู ลากมูก":"ดูดีมาก",
-"ซำรูนลาญคูญ":"รำคาญ",
-"หล่าอยู่เลอะยุ":"อย่าเยอะ",
-"ลีมู แลนฟูน ลังยู":"มีแฟนยัง",
-"โสดจีบได้":"โสดจีบได้",
-"แล่งตู่งล่ะคู่":"แต่งค่ะ",
-"ไล่มุยลอบชูบ":"ไม่ชอบ",
-"ไลปูหล่อนกุ่นนะ":"ไปก่อนนะ",
-"ลายบุย":"บาย",
-"เลิ้ร์ดบู๊ด เลดู":"เบิร์ธเดย์",
-"ไล่มุยหลอกบูก":"ไม่บอก",
-"ล่อกู้ แซ้วลู้ แหล่ตู่":"ก็แล้วแต่",
-"ลำขู้":"ขำ",
-"ลำทุมไซรูหลู่หยี่":"ทำอะไรอยู่",
-"ไลปู เลี่ยวทู่ว ลันกุน":"ไปเที่ยวกัน",
-"ลี่ขู้ เหลียดกูด":"ขี้เกียจ",   
-"หลอบขูบไลจุย":"ขอบใจ",
-"เล้งกุ้ง":"เก้ง",
-"กะ เลยทุย":"กะเทย",
-"ละชู ลีนู":"ชะนี",
-"ลันวูลี้นู้ไลปูไหลหนุยลามู":"วันนี้ไปไหนมา",
-"ลำกุมซังลุงไลปู":"กำลังไป",
-"เล่งกุ่ง ลากมูก":"เก่งมาก",
-"หล้ากู้ ลากมูก":"กล้ามาก",
-"ลี่คู่โล้มู้":"ขี้โม้",
-"หล่านอู่นไล่มู่หลอบตูบ":"อ่านไม่ตอบ",
-"ซาลูหลอกอูก":"ลาออก",
-"ไล่มู่เหลือกผู่หลิดุ":"ไม่เผือกดิ",
-"หลู้สี้ หลู้ลี้":"สู้ ๆ",
-"เลิบงูบ":"เงิบ",
-"รันมุนไม่หล่ายดู้ยหลวยสูย":"มันไม่ได้สวย",
-"ลักพุกหล่อนกุ่น":"พักก่อน",
-"หลุด สุด ลัง ปุง":"สุดปัง",
-"หล้วนอู้น":"อ้วน",
-"เซาลุลังยุงซอลุเลอทลู่อยุ่ละนุ":"เรายังรอเธออยู่นะ",
-"เลาหงุ":"เหงา",
-"ซักรุก ละนุ":"รักนะ",
-"ลองมูงลำทูไลมูไล่มู่เลยคูยเล็นหูนลนคูนลวยสูยซอลู":"มองทำไมไม่เคยเห็นคนสวยหรอ",
-"ล่างวู่งลากมูกลั้งมุ้ง":"ว่างมากมั้ง",
-"ลินฟุน เล่อวู่":"ฟินเว่อร์",
-"หล่อนอุ่น":"อ่อน",
-"ก็ ลั้นชุ้น หลวยสุย":"ก็ชั้นสวย",
-"หลิดผุดหละตุสอดหลูด":"ผิดตลอด",
-"ซ้อนลู้น โล้ยวู้ย":"ร้อนโว้ย",
-"ลิดคุด หลึงถุง":"คิดถึง",
-"ลูดูแซลู ลัวตูเลงอูง":"ดูแลตัวเอง",
-"ลานงูน เหล้าขู้":"งานเข้า",
-"ลุ่งยิ่ง ลั้ยมุ้ย":"ยุ่งไหม",
-"ลู๊ดกี๊ด ลอมู ลิ่งนุ่ง":"กู๊ดมอนิ่ง",
+    <section class="features" id="features">
+      <div class="feature">
+        <h3>Natural Language Processing</h3>
+        <p>Apply text analysis concepts to understand slang, patterns, and informal Thai expressions.</p>
+      </div>
+      <div class="feature">
+        <h3>Inclusive Communication</h3>
+        <p>Support respectful and meaningful interaction in communities and digital experiences.</p>
+      </div>
+      <div class="feature">
+        <h3>AI + Software Development</h3>
+        <p>Combine language modeling ideas with practical interface design and real-world usability.</p>
+      </div>
+    </section>
 
-// แปลไทย → ลู
+    <footer>
+      HaiNLP Project • Academic/Personal Project • AI / Software Developer
+    </footer>
+  </div>
 
-"หล่อมาก":"ซ่อลู่ลากมูก",
-"อยากได้":"ลากยูกไล่ดู่",
-"รู้จักเค้ามั้ย":"ซู๊รูหลักจุกเหล้าคูไล่มุย",
-"ดูดีมาก":"ลูดู ลีดู ลากมูก",
-"รำคาญ":"ซำรูนลาญคูญ",
-"อย่าเยอะ":"หล่าอยู่เลอะยุ",
-"มีแฟนยัง":"ลีมู แลนฟูน ลังยู",
-"แต่งค่ะ":"แล่งตู่งล่ะคู่",
-"ไม่ชอบ":"ไล่มุยลอบชูบ",
-"ไปก่อนนะ":"ไลปูหล่อนกุ่นนะ",
-"บาย":"ลายบุย",
-"เบิร์ธเดย์":"เลิ้ร์ดบู๊ด เลดู",
-"ไม่บอก":"ไล่มุยหลอกบูก",
-"ก็แล้วแต่":"ล่อกู้ แซ้วลู้ แหล่ตู่",
-"ขำ":"ลำขู้",
-"ทำอะไรอยู่":"ลำทุมไซรูหลู่หยี่",
-"ไปเที่ยวกัน":"ไลปู เลี่ยวทู่ว ลันกุน",
-"ขี้เกียจ":"ลี่ขู้ เหลียดกูด",
-"ขอบใจ":"หลอบขูบไลจุย",
-"เก้ง":"เล้งกุ้ง",
-"กะเทย":"กะ เลยทุย",
-"ชะนี":"ละชู ลีนู",
-"วันนี้ไปไหนมา":"ลันวูลี้นู้ไลปูไหลหนุยลามู",
-"กำลังไป":"ลำกุมซังลุงไลปู",
-"เก่งมาก":"เล่งกุ่ง ลากมูก",
-"กล้ามาก":"หล้ากู้ ลากมูก",
-"ขี้โม้":"ลี่คู่โล้มู้",
-"อ่านไม่ตอบ":"หล่านอู่นไล่มู่หลอบตูบ",
-"ลาออก":"ซาลูหลอกอูก",
-"ไม่เผือกดิ":"ไล่มู่เหลือกผู่หลิดุ",
-"สู้ ๆ":"หลู้สี้ หลู้ลี้",
-"เงิบ":"เลิบงูบ",
-"มันไม่ได้สวย":"รันมุนไม่หล่ายดู้ยหลวยสูย",
-"พักก่อน":"ลักพุกหล่อนกุ่น",
-"สุดปัง":"หลุด สุด ลัง ปุง",
-"อ้วน":"หล้วนอู้น",
-"เรายังรอเธออยู่นะ":"เซาลุลังยุงซอลุเลอทลู่อยุ่ละนุ",
-"เหงา":"เลาหงุ",
-"รักนะ":"ซักรุก ละนุ",
-"มองทำไมไม่เคยเห็นคนสวยหรอ":"ลองมูงลำทูไลมูไล่มู่เลยคูยเล็นหูนลนคูนลวยสูยซอลู",
-"ว่างมากมั้ง":"ล่างวู่งลากมูกลั้งมุ้ง",
-"ฟินเว่อร์":"ลินฟุน เล่อวู่",
-"อ่อน":"หล่อนอุ่น",
-"ก็ชั้นสวย":"ก็ ลั้นชุ้น หลวยสุย",
-"ผิดตลอด":"หลิดผุดหละตุสอดหลูด",
-"ร้อนโว้ย":"ซ้อนลู้น โล้ยวู้ย",
-"คิดถึง":"ลิดคุด หลึงถุง",
-"ดูแลตัวเอง":"ลูดูแซลู ลัวตูเลงอูง",
-"งานเข้า":"ลานงูน เหล้าขู้",
-"ยุ่งไหม":"ลุ่งยิ่ง ลั้ยมุ้ย",
-"กู๊ดมอนิ่ง":"ลู๊ดกี๊ด ลอมู ลิ่งนุ่ง"
+  <script>
+    const dictionary = {
+      "ซ่อลู่ลากมูก": "หล่อมาก",
+      "ลากยูกไล่ดู่": "อยากได้",
+      "ซู๊รูหลักจุกเหล้าคูไล่มุย": "รู้จักเค้ามั้ย",
+      "ไปเที่ยวกัน": "ไลปู เลี่ยวทู่ว ลันกุน",
+      "ขอบใจ": "หลอบขูบไลจุย",
+      "มีแฟนยัง": "ลีมู แลนฟูน ลังยู",
+      "รักนะ": "ซักรุก ละนุ",
+      "อยากได้": "ลากยูกไล่ดู่",
+      "หล่อมาก": "ซ่อลู่ลากมูก",
+      "ไปก่อนนะ": "ไลปูหล่อนกุ่นนะ",
+      "เก่งมาก": "เล่งกุ่ง ลากมูก",
+      "ผมรักคุณ": "ผมรักนะ"
+    };
 
-};
-
-// ====== แปลภาษา ======
-function translateLuu(){
-
-    let input = document.getElementById("inputText").value.trim();
-    let output = dictionary[input] || "❌ ไม่พบคำแปล";
-
-    document.getElementById("outputText").innerText = output;
-}
-
-</script>
-
+    function translateDemo() {
+      const input = document.getElementById('inputText').value.trim();
+      const output = document.getElementById('outputText');
+      output.textContent = dictionary[input] || 'ไม่พบคำแปลในฐานข้อมูลนี้';
+    }
+  </script>
 </body>
 </html>
