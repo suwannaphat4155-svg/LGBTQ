@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ตัวแปลภาษาลู</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --ink:#261c2d;
+    --muted:#73657a;
+    --paper:#fffafc;
+    --line:#f2dfe9;
+    --coral:#ec5b9b;
+    --coral-dark:#c83c7d;
+    --teal:#8d3d82;
+    --teal-soft:#fdf0f8;
+    --glow:rgba(236,91,155,.18);
+    --shadow:0 22px 70px rgba(118,65,97,.16);
+}
+
+body{
+    font-family:"Segoe UI", "Trebuchet MS", sans-serif;
+    color:var(--ink);
+    background:
+        radial-gradient(circle at 5% 15%, rgba(255,184,215,.52), transparent 24%),
+        radial-gradient(circle at 90% 88%, rgba(202,154,217,.25), transparent 28%),
+        linear-gradient(180deg, #fffafc 0%, #fff1f6 100%);
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    min-height:100vh;
+    padding:48px 20px;
+}
+
+.container{
+    width:min(1000px, 100%);
+    background:rgba(255,255,255,.82);
+    border:1px solid rgba(255,255,255,.9);
+    border-radius:30px;
+    box-shadow:var(--shadow);
+    backdrop-filter:blur(10px);
+    overflow:hidden;
+}
+
+.hero{
+    padding:42px clamp(24px, 6vw, 64px) 32px;
+    background:linear-gradient(135deg, #fffafc 0%, #ffeaf4 48%, #ffe0f1 100%);
+    border-bottom:1px solid var(--line);
+}
+
+.eyebrow{
+    display:inline-block;
+    color:var(--coral-dark);
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    background:rgba(236,91,155,.08);
+    border:1px solid rgba(236,91,155,.14);
+    border-radius:999px;
+    padding:8px 12px;
+    margin-bottom:14px;
+}
+
+h1{
+    max-width:650px;
+    font-family:Georgia, serif;
+    font-size:clamp(34px, 5vw, 62px);
+    line-height:1.04;
+    letter-spacing:-1.5px;
+}
+
+.subtitle{
+    max-width:620px;
+    color:var(--muted);
+    font-size:16px;
+    line-height:1.7;
+    margin-top:14px;
+}
+
+.badge-row,
+.chip-list,
+.metric-grid{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.badge-row{
+    margin-top:18px;
+}
+
+.badge,
+.chip{
+    padding:8px 12px;
+    border-radius:999px;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.3px;
+}
+
+.badge{
+    background:rgba(141,61,130,.08);
+    color:var(--teal);
+    border:1px solid rgba(141,61,130,.12);
+}
+
+.metric-grid{
+    margin-top:24px;
+}
+
+.metric-card{
+    min-width:120px;
+    background:rgba(255,255,255,.7);
+    border:1px solid rgba(236,91,155,.12);
+    border-radius:16px;
+    padding:12px 14px;
+}
+
+.metric-label{
+    display:block;
+    color:var(--muted);
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    margin-bottom:6px;
+}
+
+.metric-value{
+    font-size:24px;
+    font-weight:800;
+    color:var(--ink);
+}
+
+.workspace{
+    display:grid;
+    grid-template-columns:minmax(0, 1.15fr) minmax(280px, .85fr);
+    gap:28px;
+    padding:32px clamp(24px, 6vw, 64px) 42px;
+}
+
+.panel-title{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:12px;
+}
+
+h2{
+    font-family:Georgia, serif;
+    font-size:24px;
+}
+
+.hint{
+    color:var(--muted);
+    font-size:12px;
+}
+
+input,
+textarea{
+    width:100%;
+    padding:15px 16px;
+    border-radius:14px;
+    border:1px solid var(--line);
+    background:#fff;
+    color:var(--ink);
+    font-size:16px;
+    outline:none;
+    transition:border-color .2s, box-shadow .2s;
+}
+
+textarea{
+    min-height:142px;
+    margin-top:6px;
+    resize:vertical;
+    line-height:1.6;
+}
+
+input:focus,
+textarea:focus{
+    border-color:var(--coral);
+    box-shadow:0 0 0 4px rgba(236,91,155,.11);
+}
+
+input::placeholder,
+textarea::placeholder{
+    color:#a5a19a;
+}
+
+button{
+    margin-top:12px;
+    width:100%;
+    padding:14px 18px;
+    border:none;
+    border-radius:14px;
+    background:linear-gradient(135deg, var(--coral) 0%, var(--coral-dark) 100%);
+    color:white;
+    font-weight:700;
+    font-size:16px;
+    cursor:pointer;
+    transition:transform .2s, box-shadow .2s;
+}
+
+button:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 18px rgba(200,60,125,.22);
+}
+
+.output{
+    min-height:82px;
+    margin-top:18px;
+    padding:18px;
+    background:var(--teal-soft);
+    border-left:4px solid var(--teal);
+    border-radius:14px;
+    color:#214550;
+    font-size:18px;
+    font-weight:700;
+    line-height:1.6;
+    overflow-wrap:anywhere;
+}
+
+.status-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin-top:12px;
+    font-size:13px;
+    color:var(--muted);
+}
+
+.live-dot{
+    display:inline-block;
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:#52b788;
+    box-shadow:0 0 0 6px rgba(82,183,136,.14);
+    margin-right:8px;
+}
+
+.dictionary-panel{
+    padding-left:26px;
+    border-left:1px solid var(--line);
+}
+
+.search-wrap{
+    position:relative;
+}
+
+.search-wrap input{
+    padding-right:44px;
+}
+
+.search-icon{
+    position:absolute;
+    right:15px;
+    top:50%;
+    color:var(--teal);
+    font-size:20px;
+    transform:translateY(-50%);
+    pointer-events:none;
+}
+
+.example-box,
+.pipeline-box{
+    margin-top:18px;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:16px;
+}
+
+.example-box h3,
+.pipeline-box h3{
+    font-size:14px;
+    font-weight:800;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    color:var(--teal);
+    margin-bottom:10px;
+}
+
+.chip{
+    background:#fff3fa;
+    border:1px solid #f3cfe1;
+    color:var(--ink);
+    cursor:pointer;
+}
+
+.pipeline-box .chip-list{
+    margin-top:8px;
+}
+
+.pipeline-box .chip{
+    background:linear-gradient(135deg, rgba(236,91,155,.08), rgba(245,172,209,.08));
+}
+
+.results{
+    display:grid;
+    gap:8px;
+    margin-top:14px;
+    max-height:300px;
+    overflow:auto;
+}
+
+.result-item{
+    width:100%;
+    margin:0;
+    padding:12px 14px;
+    background:#fff;
+    border:1px solid var(--line);
+    color:var(--ink);
+    text-align:left;
+    font-size:14px;
+    font-weight:400;
+    box-shadow:none;
+}
+
+.result-item:hover{
+    background:#fff0f7;
+    border-color:#f3a9c8;
+	shadow:none;
+}
+
+.result-item strong{
+    display:block;
+    color:var(--teal);
+    font-size:16px;
+    margin-bottom:3px;
+}
+
+.empty-state{
+    color:var(--muted);
+    font-size:14px;
+    line-height:1.5;
+    padding:14px 0;
+}
+
+@media (max-width:700px){
+    body{padding:16px 12px;}
+    .hero{padding:32px 22px 28px;}
+    .workspace{grid-template-columns:1fr; padding:26px 22px 30px;}
+    .dictionary-panel{padding-left:0; border-left:0; border-top:1px solid var(--line); padding-top:26px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <header class="hero">
+        <div class="eyebrow">NLP • Luu language studio</div>
+        <h1>Translator for Luu slang with NLP-style flow</h1>
+        <p class="subtitle">เครื่องมือแปลภาษาลูแบบประโยคและคำศัพท์ที่ออกแบบให้รู้สึกเป็นระบบประมวลผลภาษามากขึ้น พร้อมประสิทธิภาพการแปลที่คล้าย AI assistant</p>
+
+        <div class="badge-row">
+            <span class="badge">Phrase aware</span>
+            <span class="badge">Dictionary search</span>
+            <span class="badge">Fast inference</span>
+        </div>
+
+        <div class="metric-grid">
+            <div class="metric-card">
+                <span class="metric-label">Model</span>
+                <span class="metric-value">Luu-NLP</span>
+            </div>
+            <div class="metric-card">
+                <span class="metric-label">Scope</span>
+                <span class="metric-value">Phrase</span>
+            </div>
+            <div class="metric-card">
+                <span class="metric-label">Status</span>
+                <span class="metric-value">Online</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="workspace">
+        <section class="translator-panel">
+            <div class="panel-title">
+                <h2>Sentence transformer</h2>
+                <span class="hint">Ctrl + Enter to run</span>
+            </div>
+            <textarea id="inputText" placeholder="พิมพ์ภาษาลูหรือภาษาไทยที่นี่..."></textarea>
+            <button type="button" onclick="translateLuu()">Translate now</button>
+            <div class="output" id="outputText" aria-live="polite">ผลลัพธ์จะแสดงตรงนี้</div>
+            <div class="status-row">
+                <span><span class="live-dot"></span>Model inference ready</span>
+                <span>tokenized • normalized • translated</span>
+            </div>
+        </section>
+
+        <aside class="dictionary-panel">
+            <div class="panel-title">
+                <h2>Vocabulary lookup</h2>
+                <span class="hint">tap to use</span>
+            </div>
+            <div class="search-wrap">
+                <input type="search" id="searchInput" placeholder="ค้นหาคำ เช่น หล่อมาก" aria-label="ค้นหาคำศัพท์">
+                <span class="search-icon" aria-hidden="true">⌕</span>
+            </div>
+
+            <div class="example-box">
+                <h3>Examples</h3>
+                <div class="chip-list">
+                    <button type="button" class="chip" data-example="หล่อมาก">หล่อมาก</button>
+                    <button type="button" class="chip" data-example="อยากได้">อยากได้</button>
+                    <button type="button" class="chip" data-example="ไปเที่ยวกัน">ไปเที่ยวกัน</button>
+                    <button type="button" class="chip" data-example="ขอบใจ">ขอบใจ</button>
+                </div>
+            </div>
+
+            <div class="pipeline-box">
+                <h3>NLP flow</h3>
+                <div class="chip-list">
+                    <span class="chip">Tokenize</span>
+                    <span class="chip">Match phrase</span>
+                    <span class="chip">Translate</span>
+                </div>
+            </div>
+
+            <div class="results" id="searchResults" aria-live="polite"></div>
+        </aside>
+    </main>
+</div>
+
+<script>
+const dictionary = {
+
+"ซ่อลู่ลากมูก":"หล่อมาก",
+"ลากยูกไล่ดู่":"อยากได้",
+"ซู๊รูหลักจุกเหล้าคูไล่มุย":"รู้จักเค้ามั้ย",
+"ลูดู ลีดู ลากมูก":"ดูดีมาก",
+"ซำรูนลาญคูญ":"รำคาญ",
+"หล่าอยู่เลอะยุ":"อย่าเยอะ",
+"ลีมู แลนฟูน ลังยู":"มีแฟนยัง",
+"โสดจีบได้":"โสดจีบได้",
+"แล่งตู่งล่ะคู่":"แต่งค่ะ",
+"ไล่มุยลอบชูบ":"ไม่ชอบ",
+"ไลปูหล่อนกุ่นนะ":"ไปก่อนนะ",
+"ลายบุย":"บาย",
+"เลิ้ร์ดบู๊ด เลดู":"เบิร์ธเดย์",
+"ไล่มุยหลอกบูก":"ไม่บอก",
+"ล่อกู้ แซ้วลู้ แหล่ตู่":"ก็แล้วแต่",
+"ลำขู้":"ขำ",
+"ลำทุมไซรูหลู่หยี่":"ทำอะไรอยู่",
+"ไลปู เลี่ยวทู่ว ลันกุน":"ไปเที่ยวกัน",
+"ลี่ขู้ เหลียดกูด":"ขี้เกียจ",
+"หลอบขูบไลจุย":"ขอบใจ",
+
+"เล้งกุ้ง":"เก้ง",
+"กะ เลยทุย":"กะเทย",
+"ละชู ลีนู":"ชะนี",
+"ลันวูลี้นู้ไลปูไหลหนุยลามู":"วันนี้ไปไหนมา",
+"ลำกุมซังลุงไลปู":"กำลังไป",
+"เล่งกุ่ง ลากมูก":"เก่งมาก",
+"หล้ากู้ ลากมูก":"กล้ามาก",
+"หลอบขูใลจู":"ขอบใจ",
+"ลี่คู่โล้มู้":"ขี้โม้",
+"หล่านอู่นไล่มู่หลอบตูบ":"อ่านไม่ตอบ",
+"ซาลูหลอกอูก":"ลาออก",
+"ไล่มู่เหลือกผู่หลิดุ":"ไม่เผือกดิ",
+"หลู้สี้ หลู้ลี้":"สู้ ๆ",
+"เลิบงูบ":"เงิบ",
+"รันมุนไม่หล่ายดู้ยหลวยสูย":"มันไม่ได้สวย",
+"ลักพุกหล่อนกุ่น":"พักก่อน",
+"หลุด สุด ลัง ปุง":"สุดปัง",
+"หล้วนอู้น":"อ้วน",
+"เซาลุลังยุงซอลุเลอทลู่อยุ่ละนุ":"เรายังรอเธออยู่นะ",
+"เลาหงุ":"เหงา",
+"ซักรุก ละนุ":"รักนะ",
+"ลองมูงลำทูไลมูไล่มู่เลยคูยเล็นหูนลนคูนลวยสูยซอลู":"มองทำไมไม่เคยเห็นคนสวยหรอ",
+"ล่างวู่งลากมูกลั้งมุ้ง":"ว่างมากมั้ง",
+"ลินฟุน เล่อวู่":"ฟินเว่อร์",
+"หล่อนอุ่น":"อ่อน",
+"ก็ ลั้นชุ้น หลวยสุย":"ก็ชั้นสวย",
+"หลิดผุดหละตุสอดหลูด":"ผิดตลอด",
+"ซ้อนลู้น โล้ยวู้ย":"ร้อนโว้ย",
+"ลิดคุด หลึงถุง":"คิดถึง",
+"ลูดูแซลู ลัวตูเลงอูง":"ดูแลตัวเอง",
+"ลานงูน เหล้าขู้":"งานเข้า",
+"ลุ่งยิ่ง ลั้ยมุ้ย":"ยุ่งไหม",
+"ลู๊ดกี๊ด ลอมู ลิ่งนุ่ง":"กู๊ดมอนิ่ง",
+
+"หล่อมาก":"ซ่อลู่ลากมูก",
+"อยากได้":"ลากยูกไล่ดู่",
+"รู้จักเค้ามั้ย":"ซู๊รูหลักจุกเหล้าคูไล่มุย",
+"ดูดีมาก":"ลูดู ลีดู ลากมูก",
+"รำคาญ":"ซำรูนลาญคูญ",
+"อย่าเยอะ":"หล่าอยู่เลอะยุ",
+"มีแฟนยัง":"ลีมู แลนฟูน ลังยู",
+"โสดจีบได้":"โสดจีบได้",
+"แต่งค่ะ":"แล่งตู่งล่ะคู่",
+"ไม่ชอบ":"ไล่มุยลอบชูบ",
+"ไปก่อนนะ":"ไลปูหล่อนกุ่นนะ",
+"บาย":"ลายบุย",
+"เบิร์ธเดย์":"เลิ้ร์ดบู๊ด เลดู",
+"ไม่บอก":"ไล่มุยหลอกบูก",
+"ก็แล้วแต่":"ล่อกู้ แซ้วลู้ แหล่ตู่",
+"ขำ":"ลำขู้",
+"ทำอะไรอยู่":"ลำทุมไซรูหลู่หยี่",
+"ไปเที่ยวกัน":"ไลปู เลี่ยวทู่ว ลันกุน",
+"ขี้เกียจ":"ลี่ขู้ เหลียดกูด",
+"ขอบใจ":"หลอบขูบไลจุย",
+
+"เก้ง":"เล้งกุ้ง",
+"กะเทย":"กะ เลยทุย",
+"ชะนี":"ละชู ลีนู",
+"วันนี้ไปไหนมา":"ลันวูลี้นู้ไลปูไหลหนุยลามู",
+"กำลังไป":"ลำกุมซังลุงไลปู",
+"เก่งมาก":"เล่งกุ่ง ลากมูก",
+"กล้ามาก":"หล้ากู้ ลากมูก",
+"ขอบใจ":"หลอบขูใลจู",
+"ขี้โม้":"ลี่คู่โล้มู้",
+"อ่านไม่ตอบ":"หล่านอู่นไล่มู่หลอบตูบ",
+"ลาออก":"ซาลูหลอกอูก",
+"ไม่เผือกดิ":"ไล่มู่เหลือกผู่หลิดุ",
+"สู้ ๆ":"หลู้สี้ หลู้ลี้",
+"เงิบ":"เลิบงูบ",
+"มันไม่ได้สวย":"รันมุนไม่หล่ายดู้ยหลวยสูย",
+"พักก่อน":"ลักพุกหล่อนกุ่น",
+"สุดปัง":"หลุด สุด ลัง ปุง",
+"อ้วน":"หล้วนอู้น",
+"เรายังรอเธออยู่นะ":"เซาลุลังยุงซอลุเลอทลู่อยุ่ละนุ",
+"เหงา":"เลาหงุ",
+"รักนะ":"ซักรุก ละนุ",
+"มองทำไมไม่เคยเห็นคนสวยหรอ":"ลองมูงลำทูไลมูไล่มู่เลยคูยเล็นหูนลนคูนลวยสูยซอลู",
+"ว่างมากมั้ง":"ล่างวู่งลากมูกลั้งมุ้ง",
+"ฟินเว่อร์":"ลินฟุน เล่อวู่",
+"อ่อน":"หล่อนอุ่น",
+"ก็ชั้นสวย":"ก็ ลั้นชุ้น หลวยสุย",
+"ผิดตลอด":"หลิดผุดหละตุสอดหลูด",
+"ร้อนโว้ย":"ซ้อนลู้น โล้ยวู้ย",
+"คิดถึง":"ลิดคุด หลึงถุง",
+"ดูแลตัวเอง":"ลูดูแซลู ลัวตูเลงอูง",
+"งานเข้า":"ลานงูน เหล้าขู้",
+"ยุ่งไหม":"ลุ่งยิ่ง ลั้ยมุ้ย",
+"กู๊ดมอนิ่ง":"ลู๊ดกี๊ด ลอมู ลิ่งนุ่ง"
+
+};
+
+function escapeRegExp(string) {
+    return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function translateLuu(){
+    const input = document.getElementById("inputText").value.trim();
+    if (!input) {
+        document.getElementById("outputText").innerText = "พิมพ์ข้อความเพื่อเริ่มแปล";
+        return;
+    }
+
+    const keys = Object.keys(dictionary).sort((a, b) => b.length - a.length);
+    const normalized = input.replace(/\s+/g, ' ').trim();
+    const parts = [];
+    let remaining = normalized;
+
+    while (remaining.length > 0) {
+        let matchFound = false;
+
+        for (const phrase of keys) {
+            const phraseLower = phrase.toLowerCase();
+            const remainingLower = remaining.toLowerCase();
+            if (remainingLower.startsWith(phraseLower)) {
+                parts.push(dictionary[phrase]);
+                remaining = remaining.slice(phrase.length).replace(/^\s+/, '');
+                matchFound = true;
+                break;
+            }
+        }
+
+        if (!matchFound) {
+            const token = remaining.split(/\s+/)[0];
+            const safeToken = escapeRegExp(token);
+            parts.push(dictionary[token] || token);
+            remaining = remaining.replace(new RegExp(`^${safeToken}`), '').replace(/^\s+/, '');
+        }
+    }
+
+    const translated = parts.join(' ');
+    document.getElementById("outputText").innerText = translated || "พิมพ์ข้อความเพื่อเริ่มแปล";
+}
+
+const searchInput = document.getElementById("searchInput");
+const searchResults = document.getElementById("searchResults");
+
+function renderSearchResults(){
+    const query = searchInput.value.trim().toLowerCase();
+    const matches = Object.entries(dictionary)
+        .filter(([source, target]) => !query || `${source} ${target}`.toLowerCase().includes(query))
+        .filter(([source], index, entries) => entries.findIndex(([item]) => item === source) === index)
+        .slice(0, 12);
+
+    if (!matches.length){
+        searchResults.innerHTML = '<p class="empty-state">ยังไม่พบคำนี้ ลองค้นด้วยคำไทยหรือภาษาลูอีกครั้ง</p>';
+        return;
+    }
+
+    searchResults.innerHTML = matches.map(([source, target]) =>
+        `<button type="button" class="result-item" data-source="${source.replace(/"/g, '&quot;')}"><strong>${source}</strong><span>แปลว่า ${target}</span></button>`
+    ).join("");
+}
+
+searchInput.addEventListener("input", renderSearchResults);
+searchResults.addEventListener("click", event => {
+    const item = event.target.closest(".result-item");
+    if (!item) return;
+    document.getElementById("inputText").value = item.dataset.source;
+    translateLuu();
+});
+
+document.querySelectorAll(".chip[data-example]").forEach(button => {
+    button.addEventListener("click", () => {
+        const value = button.dataset.example;
+        document.getElementById("inputText").value = value;
+        translateLuu();
+    });
+});
+
+document.getElementById("inputText").addEventListener("keydown", event => {
+    if (event.ctrlKey && event.key === "Enter") translateLuu();
+});
+
+renderSearchResults();
+
+</script>
+
+</body>
+</html>
